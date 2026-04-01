@@ -29,7 +29,7 @@ code organization:
         <!-- header with three headings -->
         <header class="hero">
           <div>
-            <p class="eyebrow">Professor Invaders </p>
+            <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
             <h1>New Class every wave will you graduate</h1>
             <p class="subhead">
               Each wave ends with a boss Professor. Will you win ?? click restart to begin
