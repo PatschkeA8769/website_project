@@ -9,7 +9,6 @@ declutter:
 * delete .file-input
 */
 :root {
-  /* NOTE: check this later */
   color-scheme: dark;
   font-family: "Inter", system-ui, sans-serif;
   /* back-up background */

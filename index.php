@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!-- SUGGESTIONS:
 code organization: 
 * move header outside main
@@ -15,6 +16,8 @@ code organization:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Professor Invaders</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- CHANGE: added Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/7171ae1460.js" crossorigin="anonymous"></script>
     <!-- CHANGE: moved .js here and added defer -->
     <script src="game.js" defer></script>
   </head>
@@ -34,6 +37,25 @@ code organization:
           </div>
           <div class="controls">
             <button id="restart" type="button">Restart</button>
+            <ul id="login">
+              <li><i class="fas fa-user"></i>
+              <?php
+              if(isset($_SESSION['user'])) {
+                echo $_SESSION['user'];
+              } else {
+                echo "Guest";
+              }
+              ?>
+              </li>
+              <li>
+              <?php
+              if (isset($_SESSION['user'])) {
+                echo "<a href='logout.php'>Logout</a>";
+              } else {
+                echo "<a href='login.php'>Login</a>";
+              }
+              ?></li>
+            </ul>
           </div>
         </header>
         <!-- game and hud div -->
