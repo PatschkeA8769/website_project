@@ -6,9 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Professor Invaders</title>
     <link rel="stylesheet" href="styles.css">
-    <!-- CHANGE: added Font Awesome for icons -->
+    <!-- Font Awesome for icons -->
     <script src="https://kit.fontawesome.com/7171ae1460.js" crossorigin="anonymous"></script>
-    <!-- CHANGE: moved .js here and added defer -->
     <script src="game.js" defer></script>
   </head>
   <body>

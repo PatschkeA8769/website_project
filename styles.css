@@ -1,19 +1,8 @@
-/* SUGGESTIONS:
-code organization:
-* change :root to html
-* delete blank lines
-* delete body { margin: 0
-* change body to #container
-* move * to top of file
-declutter:
-* delete .file-input
-*/
 :root {
   color-scheme: dark;
   font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* CHANGE: added new baseline styles */
 * {
   margin-block-start: 0;
   margin-block-end: 0;
@@ -35,7 +24,7 @@ body {
 
 /* main */
 .app {
-  width: min(96vw, 1120px);
+  width: min(98vw, 1400px);
 }
 
 /* header, inc. headings and controls*/
@@ -92,7 +81,7 @@ button {
 .game-panel {
   margin-top: 1.25rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 1fr) 320px;
   align-items: start;
 }
@@ -171,7 +160,7 @@ button {
 
 #title:hover {
   color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 61, 242, 0.6);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 1);
 }
 
 a {
@@ -335,4 +324,11 @@ form a:hover {
 /* small layout spacing for header in auth pages */
 .hero {
   margin-bottom: 1rem;
+}
+
+/* Professor Invaders title hover glow for login + register pages */
+.hero .eyebrow:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 1);
+  transition: all 0.2s ease;
 }
