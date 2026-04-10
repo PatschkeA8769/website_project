@@ -47,10 +47,10 @@ body {
   color: #89d8ff;
   font-weight: 600;
   text-decoration:none;
+  font-size: 1rem;
 }
 
-h1 {
-  margin: 0;
+h2 {
   font-size: clamp(1.8rem, 5vw, 3.2rem);
 }
 
@@ -58,6 +58,8 @@ h1 {
 .subhead {
   margin: 0.75rem 0 0;
   opacity: 0.9;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .controls,
@@ -213,6 +215,10 @@ a {
 
 /* Login and Register pages */
 /* LOGIN + REGISTER FORM STYLES  */
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+}
 
 form {
   width: min(520px, 92vw);

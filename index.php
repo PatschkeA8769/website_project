@@ -16,11 +16,11 @@
         <!-- header with three headings -->
           <header id="titleScreen" class="hero" aria-live="polite">
           <div>
-            <p class="eyebrow">Professor Invaders </p>
-            <h1>New Class Every Wave — Will You Graduate?</h1>
-            <p class="subhead">
+            <h1 class="eyebrow">Professor Invaders </h1>
+            <h2>New Class Every Wave — Will You Graduate?</h2>
+            <h3 class="subhead">
               Each wave ends with a boss Professor. Press Play to begin.
-            </p>
+</h3>
           </div>
           <div class="controls">
             <button id="playButton" type="button">Play</button>
