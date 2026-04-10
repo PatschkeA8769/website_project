@@ -97,44 +97,41 @@ function test_input($data)
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <!-- container div -->
-    <div id="container">
-      <!-- header and controls div -->
-      <main class="app">
-        <!-- header with three headings -->
-        <header id="titleScreen" class="hero" aria-live="polite">
-          <div>
-            <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
-            <h1>Registration</h1>
-          </div>
-        </header>
-        <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
-          <div>
-            <label for="user">Username:</label>
-            <p>Username must be between 3 and 20 characters long and use only alphanumeric characters.</p>
-            <input type="text" name="user" id="user"><span><?php echo $userErr;?></span> 
-          </div>
-          <div>
-            <label for="email">Email address:</label>
-            <input type="email" name="email" id="email"><span><?php echo $emailErr;?></span>
-          </div>
-          <div>
-            <label for="password">Password:</label>
-            <p>Password must be at least 6 characters long and use only alphanumeric characters. It must contain: an uppercase letter, a lowercase letter, a number.</p>
-            <input type="password" name="password" id="password"><span><?php echo $passwordErr;?></span>
-          </div>
-          <div>
-            <label for="conpass">Confirm password:</label>
-            <input type="password" name="conpass" id="conpass"><span><?php echo $conpassErr;?></span>
-          </div>
-          <div>
-            <input type="submit" value="Submit">
-          </div>
-          <div>
-            <input type="reset" value="Reset">
-          </div>
-        </form>
-      </main>
-    </div>
+    <!-- header and controls div -->
+    <main class="app">
+      <!-- header with three headings -->
+      <header id="titleScreen" class="hero" aria-live="polite">
+        <div>
+          <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
+          <h1>Registration</h1>
+        </div>
+      </header>
+      <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
+        <div>
+          <label for="user">Username:</label>
+          <p>Username must be between 3 and 20 characters long and use only alphanumeric characters.</p>
+          <input type="text" name="user" id="user"><span><?php echo $userErr;?></span> 
+        </div>
+        <div>
+          <label for="email">Email address:</label>
+          <input type="email" name="email" id="email"><span><?php echo $emailErr;?></span>
+        </div>
+        <div>
+          <label for="password">Password:</label>
+          <p>Password must be at least 6 characters long and use only alphanumeric characters. It must contain: an uppercase letter, a lowercase letter, a number.</p>
+          <input type="password" name="password" id="password"><span><?php echo $passwordErr;?></span>
+        </div>
+        <div>
+          <label for="conpass">Confirm password:</label>
+          <input type="password" name="conpass" id="conpass"><span><?php echo $conpassErr;?></span>
+        </div>
+        <div>
+          <input type="submit" value="Submit">
+        </div>
+        <div>
+          <input type="reset" value="Reset">
+        </div>
+      </form>
+    </main>
   </body>
 </html>
