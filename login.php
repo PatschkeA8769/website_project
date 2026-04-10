@@ -75,34 +75,31 @@ function test_input($data)
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <!-- container div -->
-    <div id="container">
-      <!-- header and controls div -->
-      <main class="app">
-        <!-- header with three headings -->
-        <header class="hero">
-          <div>
-            <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
-            <h1>Login</h1>
-          </div>
-        </header>
-        <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
-          <div>
-            <label for="user">Username:</label>
-            <input type="text" name="user" id="user"><span><?php echo $userErr;?></span> 
-          </div>
-          <div>
-            <label for="password">Password:</label>
-            <input type="password" name="password" id="password"><span><?php echo $passwordErr;?></span>
-          </div>
-          <div>
-            <input type="submit" value="Login">
-          </div>
-          <div>
-            <a href="register.php">Register</a>
-          </div>
-        </form>
-      </main>
-    </div>
+    <!-- header and controls div -->
+    <main class="app">
+      <!-- header with three headings -->
+        <header id="titleScreen" class="hero" aria-live="polite">
+        <div>
+          <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
+          <h1>Login</h1>
+        </div>
+      </header>
+      <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
+        <div>
+          <label for="user">Username:</label>
+          <input type="text" name="user" id="user"><span><?php echo $userErr;?></span> 
+        </div>
+        <div>
+          <label for="password">Password:</label>
+          <input type="password" name="password" id="password"><span><?php echo $passwordErr;?></span>
+        </div>
+        <div>
+          <input type="submit" value="Login">
+        </div>
+        <div>
+          <a href="register.php">Register</a>
+        </div>
+      </form>
+    </main>
   </body>
 </html>

@@ -102,7 +102,7 @@ function test_input($data)
       <!-- header and controls div -->
       <main class="app">
         <!-- header with three headings -->
-        <header class="hero">
+        <header id="titleScreen" class="hero" aria-live="polite">
           <div>
             <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
             <h1>Registration</h1>

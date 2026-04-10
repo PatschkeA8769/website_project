@@ -33,16 +33,8 @@
           <canvas id="gameCanvas" width="800" height="600" aria-label="Space invaders game"></canvas>
           <aside class="hud">
             <div class="stat">
-              <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
+              <a href="index.php"><p class="eyebrow"  id="title">Professor Invaders </p></a>
               <ul id="login">
-                <li>
-                <?php 
-                if (isset($_SESSION['user'])) {
-                  echo "<a href='logout.php'>Logout</a>";
-                } else {
-                  echo "<a href='login.php'>Login</a>";
-                } 
-                ?></li>
                 <li><i class="fas fa-user"></i>
                 <?php 
                 if(isset($_SESSION['user'])) {
@@ -52,6 +44,14 @@
                 } 
                 ?>
                 </li>
+                <li>
+                <?php 
+                if (isset($_SESSION['user'])) {
+                  echo "<a href='logout.php'>Logout</a>";
+                } else {
+                  echo "<a href='login.php'>Login</a>";
+                } 
+                ?></li>
               </ul> 
             </div>
             <div class="stat">
