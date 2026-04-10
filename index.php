@@ -1,14 +1,4 @@
 <?php session_start(); ?>
-<!-- SUGGESTIONS:
-code organization: 
-* move header outside main
-* change <p> headers to <h1-3>
-* move "controls" outside header
-* change "game-panel" to main
-* move "hud" outside main
-* in "hud":
-  - change span to <p>
-  - wrap <strong> in <p> -->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -22,47 +12,48 @@ code organization:
     <script src="game.js" defer></script>
   </head>
   <body>
-    <!-- container div -->
-    <div id="container">
       <!-- header and controls div -->
       <main class="app">
         <!-- header with three headings -->
-        <header class="hero">
+          <header id="titleScreen" class="hero" aria-live="polite">
           <div>
-            <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
-            <h1>New Class every wave will you graduate</h1>
+            <p class="eyebrow">Professor Invaders </p>
+            <h1>New Class Every Wave — Will You Graduate?</h1>
             <p class="subhead">
-              Each wave ends with a boss Professor. Will you win ?? click restart to begin
+              Each wave ends with a boss Professor. Press Play to begin.
             </p>
           </div>
           <div class="controls">
-            <button id="restart" type="button">Restart</button>
-            <ul id="login">
-              <li><i class="fas fa-user"></i>
-              <?php
-              if(isset($_SESSION['user'])) {
-                echo $_SESSION['user'];
-              } else {
-                echo "Guest";
-              }
-              ?>
-              </li>
-              <li>
-              <?php
-              if (isset($_SESSION['user'])) {
-                echo "<a href='logout.php'>Logout</a>";
-              } else {
-                echo "<a href='login.php'>Login</a>";
-              }
-              ?></li>
-            </ul>
+            <button id="playButton" type="button">Play</button>
           </div>
         </header>
         <!-- game and hud div -->
-        <section class="game-panel">
+        <section id="gameScreen" class="game-panel hidden">
           <!-- game uses canvas/js -->
           <canvas id="gameCanvas" width="800" height="600" aria-label="Space invaders game"></canvas>
           <aside class="hud">
+            <div class="stat">
+              <a href="index.php"><p class="eyebrow">Professor Invaders </p></a>
+              <ul id="login">
+                <li>
+                <?php 
+                if (isset($_SESSION['user'])) {
+                  echo "<a href='logout.php'>Logout</a>";
+                } else {
+                  echo "<a href='login.php'>Login</a>";
+                } 
+                ?></li>
+                <li><i class="fas fa-user"></i>
+                <?php 
+                if(isset($_SESSION['user'])) {
+                  echo $_SESSION['user'];
+                } else {
+                  echo "Guest";
+                } 
+                ?>
+                </li>
+              </ul> 
+            </div>
             <div class="stat">
               <span>Score</span>
               <strong id="score">0</strong>
@@ -82,12 +73,12 @@ code organization:
               <span>Wave</span>
               <strong id="wave">1</strong>
             </div>
+            <button id="restart" type="button">Restart</button>
             <p class="hint">
               Arrow keys to move, space to shoot. Each wave ends with a Professor.
             </p>
           </aside>
         </section>
       </main>
-    </div>
   </body>
 </html>

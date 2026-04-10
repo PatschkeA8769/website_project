@@ -1,3 +1,7 @@
+const titleScreen = document.getElementById("titleScreen");
+const gameScreen = document.getElementById("gameScreen");
+const playButton = document.getElementById("playButton");
+
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("score");
@@ -12,10 +16,11 @@ const state = {
   score: 0,
   lives: 3,
   wave: 1,
-  running: true,
+  running: false,
   bossActive: false,
   health: playerMaxHealth,
   won: false,
+  started: false,
 };
 
 const player = {
@@ -506,6 +511,7 @@ function drawWinScreen() {
 function gameLoop() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawBackground();
+
   if (state.running) {
     handleInput();
     updateBullets();
@@ -544,16 +550,29 @@ function gameLoop() {
   drawBoss();
   drawPlayer();
 
-  if (!state.running && state.won) {
+  if (state.started && !state.running && state.won) {
     drawWinScreen();
-  } else if (!state.running) {
+  } else if (state.started && !state.running) {
     drawGameOver();
   }
 
   requestAnimationFrame(gameLoop);
 }
 
+function startGameFromTitle() {
+  state.started = true;
+  titleScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  resetGame();
+  ensureAudio();
+}
+
+playButton.addEventListener("click", startGameFromTitle);
+
 restartButton.addEventListener("click", () => {
+  if (!state.started) {
+    return;
+  }
   resetGame();
 });
 
@@ -568,6 +587,8 @@ window.addEventListener("keyup", (event) => {
   keys.delete(event.key);
 });
 
-resetGame();
+updateHud();
 requestAnimationFrame(gameLoop);
+
+
 
